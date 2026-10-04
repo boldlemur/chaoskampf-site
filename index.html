@@ -4,257 +4,286 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Chaoskampf — Independent iOS Studio</title>
-<meta name="description" content="Chaoskampf is an independent iOS development studio based in the United Kingdom. Building considered apps for Apple platforms.">
-<meta property="og:title" content="Chaoskampf">
-<meta property="og:description" content="Independent iOS development studio. United Kingdom.">
+<meta name="description" content="Chaoskampf is an independent iOS studio in the United Kingdom. Makers of Roamango, which turns the trips in your camera roll into travel films.">
+<meta name="theme-color" content="#0a0a0b">
+
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://chaoskampf.co">
+<meta property="og:title" content="Chaoskampf — Independent iOS Studio">
+<meta property="og:description" content="An independent iOS studio in the United Kingdom. Makers of Roamango.">
+<meta property="og:image" content="https://chaoskampf.co/assets/og-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=JetBrains+Mono:wght@400;500&family=Inter+Tight:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,WONK@9..144,300..500,0..1&family=JetBrains+Mono:wght@400;500&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
 
 <style>
 :root {
   --ink: #0a0a0b;
+  --ink-raised: #121214;
   --paper: #f4f1ea;
-  --paper-dim: #e8e3d8;
-  --rule: #1a1a1c;
-  --rule-soft: rgba(244, 241, 234, 0.08);
+  --rule-soft: rgba(244, 241, 234, 0.1);
   --ember: #d4622a;
-  --ember-glow: rgba(212, 98, 42, 0.15);
   --muted: rgba(244, 241, 234, 0.55);
-  --muted-strong: rgba(244, 241, 234, 0.75);
+  --muted-strong: rgba(244, 241, 234, 0.78);
 }
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
+* { margin: 0; padding: 0; box-sizing: border-box; }
 
-html {
-  scroll-behavior: smooth;
-}
+html { scroll-behavior: smooth; }
 
 body {
   background: var(--ink);
   color: var(--paper);
   font-family: 'Inter Tight', sans-serif;
-  font-weight: 400;
   line-height: 1.5;
-  font-feature-settings: "ss01", "cv11";
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
 }
 
-/* subtle grain overlay */
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0.035;
-  z-index: 100;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+.nav-mark, .hero-mark, .feature-app-name, .feature-heading, .about-heading, .contact-heading, .contact-email {
+  font-variation-settings: "WONK" 0;
 }
 
-a {
-  color: inherit;
-  text-decoration: none;
-  transition: color 200ms ease, opacity 200ms ease;
-}
+a { color: inherit; text-decoration: none; transition: color 200ms ease, border-color 200ms ease; }
+
+.container { max-width: 1180px; margin: 0 auto; padding: 0 2.5rem; }
 
 /* Navigation */
 nav {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  padding: 1.5rem 2.5rem;
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  z-index: 10;
+}
+
+nav .container {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  z-index: 50;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.75rem;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  mix-blend-mode: difference;
+  padding-top: 1.75rem;
 }
 
 .nav-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
   font-family: 'Fraunces', serif;
   font-weight: 500;
-  font-size: 1.1rem;
+  font-size: 1.15rem;
   letter-spacing: -0.02em;
-  text-transform: none;
 }
 
 .nav-links {
   display: flex;
   gap: 2rem;
+  font-size: 0.875rem;
   color: var(--muted-strong);
 }
 
-.nav-links a:hover {
-  color: var(--ember);
-}
-
-/* Layout container */
-.container {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 0 2.5rem;
-}
+.nav-links a:hover { color: var(--paper); }
 
 /* Hero */
 .hero {
-  min-height: 100vh;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  align-items: center;
-  position: relative;
-  padding: 8rem 2.5rem 4rem;
-  gap: 4rem;
-  max-width: 1280px;
-  margin: 0 auto;
+  padding: 13rem 0 8rem;
 }
 
 .hero-mark {
   font-family: 'Fraunces', serif;
-  font-weight: 300;
-  font-size: clamp(4rem, 12vw, 9rem);
-  line-height: 0.9;
-  letter-spacing: -0.04em;
-  font-variation-settings: "opsz" 144;
-  animation: fadeUp 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-}
-
-.hero-mark .accent {
-  font-style: italic;
   font-weight: 400;
-  color: var(--ember);
-}
-
-.hero-meta {
-  display: flex;
-  flex-direction: column;
-  gap: 2rem;
-  animation: fadeUp 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) 0.2s both;
-}
-
-.eyebrow {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.75rem;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  color: var(--ember);
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-}
-
-.eyebrow::before {
-  content: '';
-  width: 24px;
-  height: 1px;
-  background: var(--ember);
+  font-size: clamp(3.5rem, 10vw, 7.75rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variation-settings: "opsz" 48, "WONK" 0;
 }
 
 .hero-tagline {
-  font-family: 'Fraunces', serif;
-  font-weight: 300;
-  font-size: clamp(1.5rem, 2.5vw, 2rem);
-  line-height: 1.3;
-  letter-spacing: -0.01em;
-  color: var(--paper);
-  max-width: 32ch;
-}
-
-.hero-tagline em {
-  font-style: italic;
-  color: var(--ember);
-}
-
-.hero-blurb {
-  font-size: 1rem;
-  line-height: 1.6;
+  margin-top: 2.25rem;
+  max-width: 34ch;
+  font-size: clamp(1.15rem, 1.8vw, 1.4rem);
+  line-height: 1.5;
   color: var(--muted-strong);
-  max-width: 38ch;
 }
 
-.hero-footer {
-  position: absolute;
-  bottom: 2rem;
-  left: 2.5rem;
-  right: 2.5rem;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.7rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--muted);
-  animation: fadeIn 1.5s ease-out 0.8s both;
+.hero-tagline a {
+  color: var(--paper);
+  border-bottom: 1px solid rgba(244, 241, 234, 0.35);
 }
 
-.hero-footer .pulse {
-  display: inline-block;
-  width: 6px;
-  height: 6px;
-  background: var(--ember);
-  border-radius: 50%;
-  margin-right: 0.5rem;
-  animation: pulse 2s ease-in-out infinite;
-}
+.hero-tagline a:hover { border-bottom-color: var(--paper); }
 
-@keyframes pulse {
-  0%, 100% { opacity: 1; box-shadow: 0 0 0 0 var(--ember-glow); }
-  50% { opacity: 0.6; box-shadow: 0 0 0 8px transparent; }
-}
-
-@keyframes fadeUp {
-  from { opacity: 0; transform: translateY(20px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-/* Section divider */
+/* Sections */
 .section {
-  padding: 8rem 0;
+  padding: 7rem 0;
   border-top: 1px solid var(--rule-soft);
-  position: relative;
 }
 
 .section-label {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.7rem;
-  letter-spacing: 0.15em;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--muted);
   margin-bottom: 3rem;
+}
+
+/* Work — Roamango feature */
+.feature {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 5rem;
+  align-items: center;
+}
+
+.feature-app {
   display: flex;
   align-items: center;
   gap: 1rem;
 }
 
-.section-label::before {
-  content: attr(data-num);
-  color: var(--ember);
+.feature-app img {
+  width: 56px;
+  height: 56px;
+  border-radius: 13px;
 }
 
-/* About section */
+.feature-app-name {
+  font-family: 'Fraunces', serif;
+  font-size: 1.6rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.feature-app-sub {
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.feature-heading {
+  margin-top: 2.5rem;
+  font-family: 'Fraunces', serif;
+  font-weight: 300;
+  font-size: clamp(2.1rem, 4vw, 3.1rem);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+}
+
+.feature-body {
+  margin-top: 1.5rem;
+  max-width: 46ch;
+  font-size: 1.075rem;
+  line-height: 1.7;
+  color: var(--muted-strong);
+}
+
+.feature-points {
+  margin-top: 2rem;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.feature-points li {
+  font-size: 0.8rem;
+  padding: 0.35rem 0.8rem;
+  border: 1px solid var(--rule-soft);
+  border-radius: 999px;
+  color: var(--muted-strong);
+}
+
+.feature-actions {
+  margin-top: 2.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.8rem 1.35rem;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  border: 1px solid var(--rule-soft);
+  transition: background 200ms ease, border-color 200ms ease, color 200ms ease;
+}
+
+.btn-primary {
+  background: var(--paper);
+  color: var(--ink);
+  border-color: var(--paper);
+}
+
+.btn-primary:hover { background: #fff; }
+
+.btn-secondary:hover { border-color: rgba(244, 241, 234, 0.4); }
+
+.btn svg { width: 16px; height: 16px; }
+
+.feature-media {
+  justify-self: center;
+  width: min(100%, 340px);
+}
+
+.feature-media a {
+  display: block;
+  border-radius: 28px;
+  overflow: hidden;
+  border: 1px solid var(--rule-soft);
+  box-shadow: 0 30px 80px -20px rgba(0, 0, 0, 0.7);
+  transform: rotate(1.5deg);
+  transition: transform 400ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.feature-media a:hover { transform: rotate(0deg) translateY(-4px); }
+
+.feature-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 9 / 16;
+  object-fit: cover;
+}
+
+.feature-caption {
+  margin-top: 1.25rem;
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.next {
+  margin-top: 6rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--rule-soft);
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 2rem;
+  color: var(--muted);
+}
+
+.next strong {
+  font-weight: 500;
+  color: var(--muted-strong);
+}
+
+/* About */
 .about-grid {
   display: grid;
-  grid-template-columns: 1fr 2fr;
-  gap: 4rem;
+  grid-template-columns: 1fr 1.6fr;
+  gap: 5rem;
   align-items: start;
 }
 
@@ -266,420 +295,196 @@ nav {
   letter-spacing: -0.03em;
 }
 
-.about-heading em {
-  font-style: italic;
-  color: var(--ember);
-}
-
 .about-body {
-  font-size: 1.125rem;
-  line-height: 1.7;
+  font-size: 1.1rem;
+  line-height: 1.75;
   color: var(--muted-strong);
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
-  max-width: 60ch;
-}
-
-.about-body p:first-child::first-letter {
-  font-family: 'Fraunces', serif;
-  font-size: 3.5rem;
-  float: left;
-  line-height: 0.85;
-  margin: 0.2rem 0.6rem -0.2rem 0;
-  color: var(--ember);
-  font-weight: 400;
-}
-
-/* Apps section */
-.apps-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1.5rem;
-  margin-top: 2rem;
-}
-
-.app-card {
-  position: relative;
-  padding: 2rem;
-  border: 1px solid var(--rule-soft);
-  background: linear-gradient(180deg, rgba(244, 241, 234, 0.02) 0%, transparent 100%);
-  aspect-ratio: 3 / 4;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  transition: border-color 300ms ease, transform 300ms ease, background 300ms ease;
-  overflow: hidden;
-}
-
-.app-card::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, var(--ember), transparent);
-  opacity: 0;
-  transition: opacity 400ms ease;
-}
-
-.app-card:hover {
-  border-color: rgba(212, 98, 42, 0.3);
-  background: linear-gradient(180deg, rgba(212, 98, 42, 0.04) 0%, transparent 100%);
-}
-
-.app-card:hover::after {
-  opacity: 1;
-}
-
-.app-card-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-}
-
-.app-num {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.7rem;
-  color: var(--muted);
-  letter-spacing: 0.1em;
-}
-
-.app-status {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.65rem;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  color: var(--ember);
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.app-status .dot {
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: var(--ember);
-  box-shadow: 0 0 8px var(--ember);
-}
-
-.app-card-body {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-}
-
-.app-name {
-  font-family: 'Fraunces', serif;
-  font-weight: 400;
-  font-size: 1.5rem;
-  letter-spacing: -0.02em;
-  line-height: 1.1;
-  color: var(--paper);
-}
-
-.app-name em {
-  font-style: italic;
-  color: var(--muted-strong);
-}
-
-.app-desc {
-  font-size: 0.875rem;
-  color: var(--muted);
-  line-height: 1.5;
+  gap: 1.25rem;
+  max-width: 58ch;
 }
 
 /* Contact */
 .contact-block {
   display: grid;
-  grid-template-columns: 1fr 2fr;
-  gap: 4rem;
+  grid-template-columns: 1fr 1.6fr;
+  gap: 5rem;
   align-items: end;
 }
 
 .contact-heading {
   font-family: 'Fraunces', serif;
   font-weight: 300;
-  font-size: clamp(3rem, 7vw, 5.5rem);
-  line-height: 0.95;
+  font-size: clamp(2.75rem, 6vw, 4.5rem);
+  line-height: 1;
   letter-spacing: -0.04em;
-}
-
-.contact-heading em {
-  font-style: italic;
-  color: var(--ember);
-}
-
-.contact-info {
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
 }
 
 .contact-email {
   font-family: 'Fraunces', serif;
-  font-size: clamp(1.5rem, 2.5vw, 2.25rem);
-  font-weight: 400;
+  font-size: clamp(1.5rem, 2.5vw, 2.1rem);
   letter-spacing: -0.02em;
-  color: var(--paper);
   border-bottom: 1px solid var(--rule-soft);
-  padding-bottom: 0.5rem;
+  padding-bottom: 0.4rem;
   display: inline-block;
-  width: fit-content;
-  transition: color 300ms ease, border-color 300ms ease;
 }
 
-.contact-email:hover {
-  color: var(--ember);
-  border-bottom-color: var(--ember);
-}
+.contact-email:hover { border-bottom-color: var(--paper); }
 
 .contact-meta {
+  margin-top: 2.5rem;
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 2rem;
-  margin-top: 1rem;
-}
-
-.contact-meta-item {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
 }
 
 .contact-meta-label {
+  display: block;
   font-family: 'JetBrains Mono', monospace;
   font-size: 0.7rem;
-  letter-spacing: 0.15em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--muted);
+  margin-bottom: 0.4rem;
 }
 
-.contact-meta-value {
-  font-size: 1rem;
-  color: var(--paper);
-}
+.contact-meta a:hover { color: var(--muted-strong); }
 
 /* Footer */
-footer {
+footer .container {
   border-top: 1px solid var(--rule-soft);
-  padding: 2.5rem;
+  padding-top: 2rem;
+  padding-bottom: 2.5rem;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.7rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  gap: 1.5rem;
+  font-size: 0.8rem;
   color: var(--muted);
-  max-width: 1280px;
-  margin: 0 auto;
 }
 
-footer a:hover {
-  color: var(--ember);
-}
+.footer-links { display: flex; flex-wrap: wrap; gap: 1.75rem; }
 
-.footer-links {
-  display: flex;
-  gap: 2rem;
-}
+footer a:hover { color: var(--paper); }
 
 /* Responsive */
-@media (max-width: 768px) {
-  nav {
-    padding: 1.25rem 1.5rem;
-  }
-  
-  .nav-links {
-    gap: 1.25rem;
-    font-size: 0.7rem;
-  }
-  
-  .container {
-    padding: 0 1.5rem;
-  }
-  
-  .hero {
-    grid-template-columns: 1fr;
-    padding: 7rem 1.5rem 5rem;
-    gap: 2.5rem;
-    min-height: 90vh;
-    text-align: center;
-  }
-  
-  .hero-mark {
-    font-size: clamp(3.5rem, 16vw, 6rem);
-  }
-  
-  .hero-meta {
-    align-items: center;
-  }
-  
-  .hero-tagline,
-  .hero-blurb {
-    text-align: center;
-  }
-  
-  .eyebrow::before {
-    display: none;
-  }
-  
-  .eyebrow {
-    justify-content: center;
-  }
-  
-  .hero-footer {
-    left: 1.5rem;
-    right: 1.5rem;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.5rem;
-    font-size: 0.65rem;
-  }
-  
-  .section {
-    padding: 5rem 0;
-  }
-  
-  .about-grid,
-  .contact-block {
-    grid-template-columns: 1fr;
-    gap: 2rem;
-  }
-  
-  .apps-grid {
-    grid-template-columns: 1fr;
-  }
-  
-  .app-card {
-    aspect-ratio: auto;
-    min-height: 200px;
-  }
-  
-  .contact-meta {
-    grid-template-columns: 1fr;
-    gap: 1.25rem;
-  }
-  
-  footer {
-    flex-direction: column;
-    gap: 1.5rem;
-    text-align: center;
-    padding: 2rem 1.5rem;
-  }
+@media (max-width: 860px) {
+  .container { padding: 0 1rem; }
+  nav .container { padding-top: 1.25rem; }
+  .nav-links { gap: 1.25rem; }
+  .hero { padding: 9rem 0 5rem; }
+  .section { padding: 5rem 0; }
+  .feature, .about-grid, .contact-block { grid-template-columns: 1fr; gap: 3rem; }
+  .feature-media { width: min(100%, 300px); }
+  .next { flex-direction: column; gap: 0.5rem; margin-top: 4rem; }
+  .contact-meta { grid-template-columns: 1fr; gap: 1.25rem; }
+  footer .container { flex-direction: column; align-items: flex-start; }
 }
 </style>
 </head>
 <body>
 
 <nav>
-  <a href="#" class="nav-mark">Chaoskampf</a>
-  <div class="nav-links">
-    <a href="#about">About</a>
-    <a href="#work">Work</a>
-    <a href="#contact">Contact</a>
+  <div class="container">
+    <a href="index.html" class="nav-mark"><img src="assets/emblem.png" alt="" width="34" height="34">Chaoskampf</a>
+    <div class="nav-links">
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </div>
   </div>
 </nav>
 
-<section class="hero">
-  <div class="hero-mark">
-    Chaos<span class="accent">kampf</span>
-  </div>
-  <div class="hero-meta">
-    <div class="eyebrow">Independent iOS Studio</div>
+<header class="hero">
+  <div class="container">
+    <h1 class="hero-mark">Chaoskampf</h1>
     <p class="hero-tagline">
-      Software for <em>Apple platforms</em>.
-    </p>
-    <p class="hero-blurb">
-      A small independent studio designing and building iOS applications from the United Kingdom.
+      An independent iOS studio in the United Kingdom. We make
+      <a href="https://roamango.co">Roamango</a>, which finds the trips in your photo library and turns them into travel films.
     </p>
   </div>
-  <div class="hero-footer">
-    <span><span class="pulse"></span>Est. MMXXIII · United Kingdom</span>
-    <span>chaoskampf.co</span>
+</header>
+
+<section class="section" id="work">
+  <div class="container">
+    <div class="section-label">Work</div>
+    <div class="feature">
+      <div>
+        <div class="feature-app">
+          <img src="assets/roamango-icon.png" alt="Roamango app icon" width="56" height="56">
+          <div>
+            <div class="feature-app-name">Roamango</div>
+            <div class="feature-app-sub">For iPhone · Out now</div>
+          </div>
+        </div>
+        <h2 class="feature-heading">You took the photos. Roamango makes the film.</h2>
+        <p class="feature-body">
+          Roamango finds the trips in your camera roll and turns each one into a short travel film:
+          an animated map that flies stop to stop, with your best photos at every place you went.
+          It's a video file you keep, ready to post.
+        </p>
+        <ul class="feature-points">
+          <li>Runs on-device</li>
+          <li>No account</li>
+          <li>Full HD export</li>
+        </ul>
+        <div class="feature-actions">
+          <a class="btn btn-primary" href="https://apps.apple.com/app/roamango-your-trips-filmed/id6788371735">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.47.83-.72 0-1.82-.81-3-.79-1.54.02-2.96.9-3.75 2.27-1.6 2.78-.41 6.89 1.15 9.14.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.78.74 2.99.72 1.24-.02 2.02-1.12 2.77-2.23.88-1.28 1.24-2.52 1.26-2.58-.03-.01-2.4-.92-2.42-3.66zM14.1 5.86c.63-.77 1.06-1.83.94-2.9-.91.04-2.02.61-2.67 1.37-.58.67-1.1 1.76-.96 2.8 1.02.08 2.06-.52 2.69-1.27z"/></svg>
+            App Store
+          </a>
+          <a class="btn btn-secondary" href="https://roamango.co">roamango.co →</a>
+        </div>
+      </div>
+      <figure class="feature-media">
+        <a href="https://roamango.co" aria-label="See Roamango films at roamango.co">
+          <img src="assets/roamango-poster.jpg" alt="A frame from a Roamango film: photos from Tegalalang printed onto the map, joined by a dashed red route" width="562" height="1000" loading="lazy">
+        </a>
+        <figcaption class="feature-caption">A frame from a Roamango film, Tegalalang</figcaption>
+      </figure>
+    </div>
+
+    <div class="next">
+      <span><strong>Next:</strong> something new is in development.</span>
+      <span>More when it's ready.</span>
+    </div>
   </div>
 </section>
 
 <section class="section" id="about">
   <div class="container">
-    <div class="section-label" data-num="01 /">About</div>
+    <div class="section-label">About</div>
     <div class="about-grid">
-      <h2 class="about-heading">
-        Order from <em>chaos</em>.
-      </h2>
+      <h2 class="about-heading">Order from chaos.</h2>
       <div class="about-body">
         <p>
-          Chaoskampf is an independent development studio based in the United Kingdom. We build iOS applications.
+          Chaoskampf is a small independent studio making apps for iPhone and iPad.
+          We work on a few things at a time, keep them private by default, and sweat the details.
         </p>
         <p>
-          Chaoskampf is a German word for the struggle against chaos — a recurring motif in ancient mythology. It seemed like a reasonable name for a software company.
-        </p>
-        <p>
-          We're a small team, working on a small number of things at once.
+          The name is German for "the struggle against chaos", an old motif in mythology.
+          A camera roll with ten thousand photos is a good example of chaos.
         </p>
       </div>
     </div>
   </div>
 </section>
 
-<section class="section" id="work">
-  <div class="container">
-    <div class="section-label" data-num="02 /">Currently building</div>
-    <div class="apps-grid">
-      <article class="app-card">
-        <div class="app-card-top">
-          <span class="app-num">001</span>
-          <span class="app-status"><span class="dot"></span>In Development</span>
-        </div>
-        <div class="app-card-body">
-          <h3 class="app-name"><em>Unannounced</em></h3>
-          <p class="app-desc">First project. Details forthcoming.</p>
-        </div>
-      </article>
-      <article class="app-card">
-        <div class="app-card-top">
-          <span class="app-num">002</span>
-          <span class="app-status"><span class="dot"></span>In Development</span>
-        </div>
-        <div class="app-card-body">
-          <h3 class="app-name"><em>Unannounced</em></h3>
-          <p class="app-desc">Second project. Details forthcoming.</p>
-        </div>
-      </article>
-      <article class="app-card">
-        <div class="app-card-top">
-          <span class="app-num">003</span>
-          <span class="app-status"><span class="dot"></span>Concept</span>
-        </div>
-        <div class="app-card-body">
-          <h3 class="app-name"><em>Unannounced</em></h3>
-          <p class="app-desc">Exploratory work. More to follow.</p>
-        </div>
-      </article>
-    </div>
-  </div>
-</section>
-
 <section class="section" id="contact">
   <div class="container">
-    <div class="section-label" data-num="03 /">Contact</div>
     <div class="contact-block">
-      <h2 class="contact-heading">
-        Say <em>hello</em>.
-      </h2>
-      <div class="contact-info">
+      <h2 class="contact-heading">Say hello.</h2>
+      <div>
         <a href="mailto:hello@chaoskampf.co" class="contact-email">hello@chaoskampf.co</a>
         <div class="contact-meta">
-          <div class="contact-meta-item">
+          <div>
             <span class="contact-meta-label">Studio</span>
-            <span class="contact-meta-value">United Kingdom</span>
+            <span>United Kingdom</span>
           </div>
-          <div class="contact-meta-item">
-            <span class="contact-meta-label">Hours</span>
-            <span class="contact-meta-value">By appointment</span>
+          <div>
+            <span class="contact-meta-label">Press</span>
+            <a href="https://roamango.co/press.html">Roamango press kit →</a>
           </div>
         </div>
       </div>
@@ -688,10 +493,14 @@ footer a:hover {
 </section>
 
 <footer>
-  <span>© <span id="year"></span> Chaoskampf</span>
-  <div class="footer-links">
-    <a href="/privacy.html">Privacy</a>
-    <a href="mailto:hello@chaoskampf.co">Contact</a>
+  <div class="container">
+    <span>© <span id="year">2026</span> Chaoskampf Ltd</span>
+    <div class="footer-links">
+      <a href="https://roamango.co">Roamango</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="roamango-privacy.html">Roamango privacy</a>
+      <a href="mailto:hello@chaoskampf.co">Contact</a>
+    </div>
   </div>
 </footer>
 
