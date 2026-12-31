@@ -236,7 +236,8 @@ nav .container {
   width: min(100%, 340px);
 }
 
-.feature-media a {
+.feature-media a,
+.feature-media .frame {
   display: block;
   border-radius: 28px;
   overflow: hidden;
@@ -261,6 +262,12 @@ nav .container {
   text-align: center;
   font-size: 0.8rem;
   color: var(--muted);
+}
+
+.feature + .feature {
+  margin-top: 6rem;
+  padding-top: 6rem;
+  border-top: 1px solid var(--rule-soft);
 }
 
 .next {
@@ -377,6 +384,7 @@ footer a:hover { color: var(--paper); }
   .section { padding: 5rem 0; }
   .feature, .about-grid, .contact-block { grid-template-columns: 1fr; gap: 3rem; }
   .feature-media { width: min(100%, 300px); }
+  .feature + .feature { margin-top: 4rem; padding-top: 4rem; }
   .next { flex-direction: column; gap: 0.5rem; margin-top: 4rem; }
   .contact-meta { grid-template-columns: 1fr; gap: 1.25rem; }
   footer .container { flex-direction: column; align-items: flex-start; }
@@ -445,6 +453,40 @@ footer a:hover { color: var(--paper); }
       </figure>
     </div>
 
+    <div class="feature" id="kondigo">
+      <div>
+        <div class="feature-app">
+          <img src="assets/kondigo-icon.png" alt="Kondigo app icon" width="56" height="56">
+          <div>
+            <div class="feature-app-name">Kondigo</div>
+            <div class="feature-app-sub">For iPhone, iPad and Apple Watch · Coming soon</div>
+          </div>
+        </div>
+        <h2 class="feature-heading">The forecast, scored for your sport.</h2>
+        <p class="feature-body">
+          Kondigo turns every forecast into a simple 0–10 score for the things you love doing outside.
+          Pick your activities and your places, and a calendar shows at a glance when it's worth going:
+          morning, midday and afternoon.
+        </p>
+        <ul class="feature-points">
+          <li>16 activities</li>
+          <li>Apple Watch and widgets</li>
+          <li>No account</li>
+        </ul>
+        <div class="feature-actions">
+          <!-- When Kondigo is on the App Store, add the App Store button here (copy Roamango's) and change "Coming soon" to "Out now". -->
+          <a class="btn btn-secondary" href="mailto:hello@chaoskampf.co?subject=Kondigo">Support</a>
+          <a class="btn btn-secondary" href="kondigo-privacy.html">Privacy policy →</a>
+        </div>
+      </div>
+      <figure class="feature-media">
+        <div class="frame">
+          <img src="assets/kondigo-calendar.jpg" alt="Kondigo's calendar for Newquay: each day scored from 0 to 10 for the morning, midday and afternoon" width="680" height="1209" loading="lazy">
+        </div>
+        <figcaption class="feature-caption">Kondigo's calendar, Newquay</figcaption>
+      </figure>
+    </div>
+
     <div class="next">
       <span><strong>Next:</strong> something new is in development.</span>
       <span>More when it's ready.</span>
@@ -499,6 +541,7 @@ footer a:hover { color: var(--paper); }
       <a href="https://roamango.co">Roamango</a>
       <a href="privacy.html">Privacy</a>
       <a href="roamango-privacy.html">Roamango privacy</a>
+      <a href="kondigo-privacy.html">Kondigo privacy</a>
       <a href="mailto:hello@chaoskampf.co">Contact</a>
     </div>
   </div>

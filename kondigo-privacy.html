@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<title>Kondigo Privacy — Chaoskampf</title>
+<meta name="description" content="Privacy policy for the Kondigo app for iPhone, iPad and Apple Watch.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500&family=JetBrains+Mono:wght@400&family=Inter+Tight:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --ink: #0a0a0b;
+  --paper: #f4f1ea;
+  --rule-soft: rgba(244, 241, 234, 0.08);
+  --ember: #d4622a;
+  --muted: rgba(244, 241, 234, 0.55);
+  --muted-strong: rgba(244, 241, 234, 0.75);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: var(--ink);
+  color: var(--paper);
+  font-family: 'Inter Tight', sans-serif;
+  font-weight: 400;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.035;
+  z-index: 100;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+a {
+  color: var(--ember);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color 200ms ease;
+}
+
+a:hover { border-bottom-color: var(--ember); }
+
+nav {
+  padding: 1.5rem 2.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.nav-mark {
+  font-family: 'Fraunces', serif;
+  font-weight: 500;
+  font-size: 1.1rem;
+  letter-spacing: -0.02em;
+  text-transform: none;
+  color: var(--paper);
+  border: none;
+}
+
+.nav-back {
+  color: var(--muted-strong);
+  border: none;
+}
+
+.nav-back:hover { color: var(--ember); }
+
+main {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 5rem 2.5rem 8rem;
+}
+
+.eyebrow {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--ember);
+  margin-bottom: 1.5rem;
+}
+
+h1 {
+  font-family: 'Fraunces', serif;
+  font-weight: 300;
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  margin-bottom: 1rem;
+}
+
+.updated {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  color: var(--muted);
+  letter-spacing: 0.05em;
+  margin-bottom: 3rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--rule-soft);
+}
+
+h2 {
+  font-family: 'Fraunces', serif;
+  font-weight: 400;
+  font-size: 1.5rem;
+  letter-spacing: -0.02em;
+  margin: 3rem 0 1rem;
+  color: var(--paper);
+}
+
+p {
+  color: var(--muted-strong);
+  margin-bottom: 1.25rem;
+  font-size: 1rem;
+}
+
+ul {
+  margin: 0 0 1.25rem 1.2rem;
+  color: var(--muted-strong);
+}
+
+li { margin-bottom: 0.5rem; }
+
+footer {
+  border-top: 1px solid var(--rule-soft);
+  padding: 2.5rem;
+  display: flex;
+  justify-content: space-between;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+footer a { color: var(--muted); border: none; }
+footer a:hover { color: var(--ember); }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-mark">Chaoskampf</a>
+  <a href="privacy.html" class="nav-back">← Privacy</a>
+</nav>
+
+<main>
+  <div class="eyebrow">Privacy Policy</div>
+  <h1>Kondigo</h1>
+  <p class="updated">Last updated: 31 December 2026</p>
+
+  <p>
+    Kondigo is an app by Chaoskampf for iPhone, iPad and Apple Watch that scores the weather for the things you do outside. It works without accounts, analytics, advertising or Chaoskampf servers. Your data stays on your devices and in your own iCloud, and we cannot see it.
+  </p>
+
+  <h2>What we collect</h2>
+  <p>
+    Nothing is collected by us. Kondigo has no user accounts, no analytics, no advertising and no tracking of any kind. We operate no servers for the app.
+  </p>
+
+  <h2>Location</h2>
+  <p>
+    Kondigo uses location for one purpose: fetching weather, marine and tide forecasts for the places you choose. When you use your current location or save a place, the coordinates of that place are sent to the forecast providers below so they can return a forecast for that spot. Kondigo does not send your location anywhere else, and Chaoskampf never receives it.
+  </p>
+  <p>
+    You can decline location access entirely and add places by searching for them by name or picking them on a map.
+  </p>
+
+  <h2>Forecast providers</h2>
+  <p>
+    To show forecasts, Kondigo sends the coordinates of your chosen places to:
+  </p>
+  <ul>
+    <li><a href="https://open-meteo.com">Open-Meteo</a>, for weather and marine forecasts and for place search</li>
+    <li><a href="https://tidecheck.com">TideCheck</a>, for tide predictions at surf locations</li>
+    <li><a href="https://www.opentopodata.org">OpenTopoData</a>, for seabed depth when you set up or edit a surf location</li>
+    <li><a href="https://www.openstreetmap.org">OpenStreetMap</a>, through the Overpass API, for the shape of the coastline when you set up or edit a surf location</li>
+  </ul>
+  <p>
+    These requests contain the coordinates of the place and, when you search for a place by name, the text you typed. Some carry a key that identifies the app, not you. They contain no account details and no device identifiers. Like any web request, they include your IP address.
+  </p>
+
+  <h2>Maps and place names</h2>
+  <p>
+    The maps in Kondigo are provided by Apple Maps, so the areas you view are requested from Apple. When you pick a place on the map, Kondigo asks Apple's geocoding service for its name, which sends the coordinates of that point to Apple. See <a href="https://www.apple.com/legal/privacy/">Apple's privacy policy</a> for how Apple handles such requests.
+  </p>
+
+  <h2>Data stored on your devices</h2>
+  <p>
+    Your selected activities, saved places, preferences, custom activities and cached forecasts are stored on your device. If iCloud is turned on, your settings and places sync to your other devices through your own iCloud account. The Apple Watch app and the widgets show data passed directly between your own devices. We have no access to any of it.
+  </p>
+
+  <h2>Subscriptions</h2>
+  <p>
+    Kondigo Pro subscriptions are processed entirely by Apple through your Apple Account. We never see your payment details. See <a href="https://www.apple.com/legal/privacy/">Apple's privacy policy</a> for how Apple handles purchase data.
+  </p>
+
+  <h2>Notifications</h2>
+  <p>
+    Kondigo's notifications are generated on your device. No push notification servers are involved.
+  </p>
+
+  <h2>Data storage and deletion</h2>
+  <p>
+    There is nothing to delete on any Chaoskampf server. Removing the app removes its data from that device. Settings synced through iCloud stay in your iCloud account, under your control.
+  </p>
+
+  <h2>Beta versions</h2>
+  <p>
+    If you use a beta version of Kondigo through Apple's TestFlight, Apple shares with us any feedback you choose to send, along with crash logs and basic device information, as described in the TestFlight terms presented when you join.
+  </p>
+
+  <h2>Children</h2>
+  <p>
+    Kondigo does not knowingly collect personal data from anyone, including children.
+  </p>
+
+  <h2>Changes to this policy</h2>
+  <p>
+    We may update this policy from time to time. Material changes will be reflected here with an updated revision date.
+  </p>
+
+  <h2>Contact</h2>
+  <p>
+    Questions about this policy, or about Kondigo, can be sent to <a href="mailto:hello@chaoskampf.co">hello@chaoskampf.co</a>.
+  </p>
+</main>
+
+<footer>
+  <span>© <span id="year"></span> Chaoskampf</span>
+  <a href="index.html">chaoskampf.co</a>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
